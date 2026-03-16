@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>le plat · digital menu + details</title>
+  <!-- Font & icons (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f7f5f2;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem 1rem;
+    }
+
+    .menu-container {
+      max-width: 1300px;
+      width: 100%;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* header */
+    .resto-header {
+      background: #1e1e1e;
+      color: white;
+      padding: 1.8rem 2rem;
+    }
+    .resto-header h1 {
+      font-weight: 600;
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+    }
+    .resto-header p {
+      color: #b3b3b3;
+      margin-top: 0.3rem;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .resto-header p i {
+      color: #d4af37;
+    }
+
+    /* main layout */
+    .main-panel {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    /* categories sidebar */
+    .category-sidebar {
+      background: #fafafa;
+      border-right: 1px solid #eaeaea;
+      padding: 2rem 1rem;
+      min-width: 220px;
+      flex: 0 0 220px;
+    }
+    .category-sidebar h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #7a7a7a;
+      margin-bottom: 1.5rem;
+      padding-left: 0.5rem;
+    }
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .cat-btn {
+      background: transparent;
+      border: none;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 40px;
+      color: #3b3b3b;
+      transition: 0.15s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cat-btn i {
+      width: 20px;
+      color: #b37b5e;
+    }
+    .cat-btn:hover {
+      background: #f0e9e4;
+    }
+    .cat-btn.active {
+      background: #dbcfc6;
+      color: #1e1e1e;
+      font-weight: 600;
+    }
+
+    /* menu grid section */
+    .menu-grid-section {
+      flex: 1;
+      padding: 2rem 1.8rem;
+      background: white;
+      min-width: 280px;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-title span {
+      background: #ece4dc;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #4e3e32;
+    }
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .menu-card {
+      background: #ffffff;
+      border: 1px solid #eeece9;
+      border-radius: 28px;
+      padding: 1.4rem 1.2rem 1.4rem 1.2rem;
+      transition: 0.2s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-card:hover {
+      border-color: #d4b8a4;
+      box-shadow: 0 14px 24px -12px rgba(100,70,50,0.16);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .item-title {
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: #1f1f1f;
+    }
+    .item-price {
+      font-weight: 700;
+      color: #946b4b;
+      background: #f9f1ea;
+      padding: 0.2rem 0.8rem;
+      border-radius: 100px;
+      font-size: 1rem;
+    }
+    .item-desc {
+      font-size: 0.9rem;
+      color: #6f6f6f;
+      margin: 0.8rem 0 1.2rem 0;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .add-btn {
+      background: white;
+      border: 1.5px solid #d6c0b2;
+      color: #5e4b3c;
+      border-radius: 40px;
+      padding: 0.6rem 0;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: 0.15s;
+      cursor: pointer;
+      margin-top: 0.3rem;
+    }
+    .add-btn i {
+      font-size: 0.9rem;
+    }
+    .add-btn:hover {
+      background: #d6c0b2;
+      color: white;
+      border-color: #d6c0b2;
+    }
+
+    /* cart panel */
+    .cart-panel {
+      background: #fcf9f7;
+      border-left: 1px solid #ece3dc;
+      width: 320px;
+      flex: 0 0 320px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .cart-panel h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+      color: #2e2b28;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 420px;
+      padding-right: 0.3rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px dashed #ddcfc4;
+    }
+    .cart-item-info {
+      flex: 2;
+    }
+    .cart-item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #3f332c;
+    }
+    .cart-item-details {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.3rem;
+      font-size: 0.85rem;
+    }
+    .cart-item-price {
+      color: #946b4b;
+      font-weight: 600;
+    }
+    .cart-qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cart-qty-btn {
+      background: #ece0d8;
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #3f2f26;
+      transition: 0.1s;
+    }
+    .cart-qty-btn:hover {
+      background: #cfb8aa;
+      color: white;
+    }
+    .cart-qty {
+      font-weight: 600;
+      min-width: 20px;
+      text-align: center;
+    }
+    .cart-item-total {
+      font-weight: 700;
+      color: #2b1f18;
+      margin-left: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .remove-item {
+      background: transparent;
+      border: none;
+      color: #bb8f79;
+      margin-left: 0.4rem;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .remove-item:hover {
+      color: #c06040;
+    }
+
+    .cart-summary {
+      margin-top: 1.5rem;
+      border-top: 2px solid #e2d3c8;
+      padding-top: 1.2rem;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .total-amount {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1e1e1e;
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 1rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      box-shadow: 0 8px 16px -8px rgba(37, 211, 102, 0.3);
+    }
+    .whatsapp-btn:hover {
+      background: #20b859;
+    }
+    .empty-cart-msg {
+      color: #a79a90;
+      font-style: italic;
+      text-align: center;
+      padding: 2rem 0;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #ffffff;
+      border-top: 1px solid #ece3dc;
+      color: #8b7a6e;
+      font-size: 0.8rem;
+    }
+
+    /* modal overlay for customer details */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s ease;
+    }
+    .modal-overlay.show {
+      visibility: visible;
+      opacity: 1;
+    }
+    .details-modal {
+      background: white;
+      max-width: 440px;
+      width: 90%;
+      border-radius: 2rem;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+      transform: scale(0.98);
+      transition: 0.2s;
+    }
+    .modal-overlay.show .details-modal {
+      transform: scale(1);
+    }
+    .details-modal h2 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .details-modal p {
+      color: #6f5e52;
+      margin-bottom: 1.8rem;
+      font-size: 0.95rem;
+    }
+    .input-field {
+      margin-bottom: 1.4rem;
+    }
+    .input-field label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #3f332c;
+      display: block;
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.2px;
+    }
+    .input-field input {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1.5px solid #e3d9d1;
+      border-radius: 50px;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.15s;
+      background: #fefcf9;
+    }
+    .input-field input:focus {
+      border-color: #b37b5e;
+      background: white;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+    .modal-btn {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .modal-btn.cancel {
+      background: #f0e5dd;
+      color: #4e3e32;
+    }
+    .modal-btn.cancel:hover {
+      background: #e1d2c7;
+    }
+    .modal-btn.submit {
+      background: #25D366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .modal-btn.submit:hover {
+      background: #20b859;
+    }
+  </style>
+</head>
+<body>
+<div class="menu-container">
+  <div class="resto-header">
+    <h1>plat.</h1>
+    <p><i class="fas fa-utensils"></i> contemporary dishes · fresh ingredients</p>
+  </div>
+
+  <div class="main-panel">
+    <!-- category sidebar -->
+    <div class="category-sidebar">
+      <h3>Categories</h3>
+      <div class="category-list" id="categoryList"></div>
+    </div>
+
+    <!-- menu grid section (dynamic) -->
+    <div class="menu-grid-section" id="menuSection">
+      <div class="section-title" id="activeCategoryTitle">All items <span id="itemCounter"></span></div>
+      <div class="item-grid" id="itemGrid"></div>
+    </div>
+
+    <!-- shopping cart panel -->
+    <div class="cart-panel" id="cartPanel">
+      <h3><i class="fas fa-bag-shopping"></i> your cart</h3>
+      <div class="cart-items" id="cartItemsContainer"></div>
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>subtotal</span>
+          <span id="cartSubtotal">€0.00</span>
+        </div>
+        <div class="summary-row" style="margin-top: 0.5rem;">
+          <span>total</span>
+          <span class="total-amount" id="cartTotal">€0.00</span>
+        </div>
+        <button class="whatsapp-btn" id="whatsappOrderBtn">
+          <i class="fab fa-whatsapp"></i> order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+  <footer>↓ tap + to add items • review cart • enter details to order</footer>
+</div>
+
+<!-- MODAL: customer details form -->
+<div class="modal-overlay" id="detailsModal">
+  <div class="details-modal">
+    <h2>almost there</h2>
+    <p>please enter your details to complete the order</p>
+    <div class="input-field">
+      <label>full name</label>
+      <input type="text" id="customerName" placeholder="e.g. Alex Rivera" autocomplete="off">
+    </div>
+    <div class="input-field">
+      <label>phone number (with country code)</label>
+      <input type="tel" id="customerPhone" placeholder="+34 612345678" autocomplete="off">
+    </div>
+    <div class="input-field">
+      <label>delivery address</label>
+      <input type="text" id="customerAddress" placeholder="street, number, city" autocomplete="off">
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="modalCancel">cancel</button>
+      <button class="modal-btn submit" id="modalSubmit"><i class="fab fa-whatsapp"></i> send order</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- MENU DATA ----------
+    const categories = [
+      { id: 'all', name: 'All items', icon: 'fa-solid fa-grid-2' },
+      { id: 'starters', name: 'Starters', icon: 'fa-solid fa-leaf' },
+      { id: 'mains', name: 'Mains', icon: 'fa-solid fa-plate-wheat' },
+      { id: 'pasta', name: 'Pasta', icon: 'fa-solid fa-utensils' },
+      { id: 'desserts', name: 'Desserts', icon: 'fa-solid fa-cake-candles' },
+      { id: 'drinks', name: 'Drinks', icon: 'fa-solid fa-wine-glass' }
+    ];
+
+    const menuItems = [
+      { id: 1, name: 'Bruschetta al Pomodoro', description: 'Toasted artisan bread, fresh tomatoes, basil, extra virgin olive oil', price: 8.5, category: 'starters' },
+      { id: 2, name: 'Calamari fritti', description: 'Crispy squid with lemon aioli & wild rocket', price: 12.0, category: 'starters' },
+      { id: 3, name: 'Beef tartare', description: 'Hand-chopped beef, cornichons, shallots, smoked yolk', price: 16.0, category: 'starters' },
+      { id: 4, name: 'Grass-fed ribeye (300g)', description: 'Char-grilled, served with rosemary roasted potatoes', price: 34.0, category: 'mains' },
+      { id: 5, name: 'Confit duck leg', description: 'With honey & five spice, bok choy, jasmine rice', price: 28.5, category: 'mains' },
+      { id: 6, name: 'Wild mushroom risotto', description: 'Truffle oil, parmesan crisp, parsley', price: 19.5, category: 'pasta' },
+      { id: 7, name: 'Spaghetti alle vongole', description: 'Fresh clams, garlic, white wine, chili, parsley', price: 24.0, category: 'pasta' },
+      { id: 8, name: 'Tiramisu classico', description: 'Mascarpone, espresso, cocoa, ladyfingers', price: 9.0, category: 'desserts' },
+      { id: 9, name: 'Panna cotta', description: 'Vanilla bean, berry coulis, almond crumb', price: 8.5, category: 'desserts' },
+      { id: 10, name: 'Affogato', description: 'Vanilla gelato, shot of hot espresso', price: 7.5, category: 'desserts' },
+      { id: 11, name: 'Negroni', description: 'Gin, Campari, sweet vermouth, orange peel', price: 11.0, category: 'drinks' },
+      { id: 12, name: 'Sparkling water (750ml)', description: 'San Pellegrino', price: 5.0, category: 'drinks' },
+      { id: 13, name: 'Cloudy lemonade', description: 'Freshly squeezed, mint', price: 4.5, category: 'drinks' }
+    ];
+
+    // ---------- CART STATE ----------
+    let cart = {}; 
+
+    // UI elements
+    const categoryListEl = document.getElementById('categoryList');
+    const activeCategoryTitle = document.getElementById('activeCategoryTitle');
+    const itemCounter = document.getElementById('itemCounter');
+    const itemGrid = document.getElementById('itemGrid');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartSubtotalSpan = document.getElementById('cartSubtotal');
+    const cartTotalSpan = document.getElementById('cartTotal');
+    const whatsappBtn = document.getElementById('whatsappOrderBtn');
+
+    // modal elements
+    const modalOverlay = document.getElementById('detailsModal');
+    const customerName = document.getElementById('customerName');
+    const customerPhone = document.getElementById('customerPhone');
+    const customerAddress = document.getElementById('customerAddress');
+    const modalCancel = document.getElementById('modalCancel');
+    const modalSubmit = document.getElementById('modalSubmit');
+
+    let activeCategory = 'all';
+
+    // ---------- HELPERS ----------
+    function formatCurrency(amount) {
+      return '€' + amount.toFixed(2);
+    }
+
+    // render categories
+    function renderCategories() {
+      let html = '';
+      categories.forEach(cat => {
+        const isActive = (activeCategory === cat.id);
+        html += `<button class="cat-btn ${isActive ? 'active' : ''}" data-cat="${cat.id}"><i class="fas ${cat.icon}"></i> ${cat.name}</button>`;
+      });
+      categoryListEl.innerHTML = html;
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderMenuItems();
+        });
+      });
+    }
+
+    // render menu items based on active category
+    function renderMenuItems() {
+      const filtered = activeCategory === 'all' 
+        ? menuItems 
+        : menuItems.filter(item => item.category === activeCategory);
+      
+      const catName = categories.find(c => c.id === activeCategory)?.name || 'Items';
+      activeCategoryTitle.innerText = `${catName} `;
+      itemCounter.innerText = filtered.length;
+
+      let gridHtml = '';
+      filtered.forEach(item => {
+        gridHtml += `
+          <div class="menu-card" data-item-id="${item.id}">
+            <div class="card-header">
+              <span class="item-title">${item.name}</span>
+              <span class="item-price">${formatCurrency(item.price)}</span>
+            </div>
+            <div class="item-desc">${item.description}</div>
+            <button class="add-btn" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}">
+              <i class="fas fa-plus-circle"></i> add to cart
+            </button>
+          </div>
+        `;
+      });
+      itemGrid.innerHTML = gridHtml;
+
+      document.querySelectorAll('.add-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(btn.dataset.id);
+          const name = btn.dataset.name;
+          const price = parseFloat(btn.dataset.price);
+          addItemToCart({ id, name, price });
+        });
+      });
+    }
+
+    // cart functions
+    function addItemToCart(item) {
+      if (cart[item.id]) {
+        cart[item.id].quantity += 1;
+      } else {
+        cart[item.id] = { item: item, quantity: 1 };
+      }
+      renderCart();
+    }
+
+    function updateQuantity(itemId, delta) {
+      if (!cart[itemId]) return;
+      const newQty = cart[itemId].quantity + delta;
+      if (newQty <= 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId].quantity = newQty;
+      }
+      renderCart();
+    }
+
+    function removeItem(itemId) {
+      delete cart[itemId];
+      renderCart();
+    }
+
+    function getCartTotal() {
+      return Object.values(cart).reduce((acc, entry) => acc + (entry.item.price * entry.quantity), 0);
+    }
+
+    function renderCart() {
+      const cartArray = Object.values(cart);
+      if (cartArray.length === 0) {
+        cartItemsContainer.innerHTML = '<div class="empty-cart-msg">your cart is empty<br>⋆｡°✩ add delicious items</div>';
+      } else {
+        let cartHtml = '';
+        cartArray.forEach(entry => {
+          const it = entry.item;
+          const qty = entry.quantity;
+          const lineTotal = it.price * qty;
+          cartHtml += `
+            <div class="cart-item" data-id="${it.id}">
+              <div class="cart-item-info">
+                <div class="cart-item-title">${it.name}</div>
+                <div class="cart-item-details">
+                  <span class="cart-item-price">${formatCurrency(it.price)}</span>
+                  <div class="cart-qty-controls">
+                    <button class="cart-qty-btn minus-btn" data-id="${it.id}">−</button>
+                    <span class="cart-qty">${qty}</span>
+                    <button class="cart-qty-btn plus-btn" data-id="${it.id}">+</button>
+                  </div>
+                  <span class="cart-item-total">${formatCurrency(lineTotal)}</span>
+                  <button class="remove-item" data-id="${it.id}"><i class="fas fa-trash-alt"></i></button>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        cartItemsContainer.innerHTML = cartHtml;
+
+        document.querySelectorAll('.minus-btn').forEach(btn => {
+          btn.addEventListener('click', () => updateQuantity(parseInt(btn.dataset.id), -1));
+        });
+        document.querySelectorAll('.plus-btn').forEach(btn => {
+          btn.addEventListener('click', () => updateQuantity(parseInt(btn.dataset.id), 1));
+        });
+        document.querySelectorAll('.remove-item').forEach(btn => {
+          btn.addEventListener('click', () => removeItem(parseInt(btn.dataset.id)));
+        });
+      }
+
+      const total = getCartTotal();
+      cartSubtotalSpan.innerText = formatCurrency(total);
+      cartTotalSpan.innerText = formatCurrency(total);
+    }
+
+    // ---------- MODAL & WHATSAPP WITH CUSTOMER DETAILS ----------
+    function openDetailsModal() {
+      if (Object.keys(cart).length === 0) {
+        alert('Your cart is empty — add some delicious items first.');
+        return;
+      }
+      // Pre-fill with any previously entered values (optional)
+      modalOverlay.classList.add('show');
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('show');
+    }
+
+    function generateOrderMessage(name, phone, address) {
+      const items = Object.values(cart);
+      if (items.length === 0) return '';
+
+      // Clean inputs (basic)
+      const cleanName = name.trim() || 'Guest';
+      const cleanPhone = phone.trim() || 'not provided';
+      const cleanAddress = address.trim() || 'not provided';
+
+      let message = `🍽️ *New order from plat menu*\n`;
+      message += `─────────────────\n`;
+      message += `👤 *Name:* ${cleanName}\n`;
+      message += `📞 *Phone:* ${cleanPhone}\n`;
+      message += `🏠 *Address:* ${cleanAddress}\n`;
+      message += `─────────────────\n\n`;
+
+      items.forEach(entry => {
+        const it = entry.item;
+        message += `• ${entry.quantity}x ${it.name}   – 💰*${formatCurrency(it.price * entry.quantity)}*\n\n`;
+      });
+      const total = getCartTotal();
+      message += `\n*TOTAL: ${formatCurrency(total)}*\n`;
+      message += `─────────────────\n`;
+      message += 'Thank you! We’ll prepare your order.';
+      return message;
+    }
+
+    function submitAndSendWhatsApp() {
+      const name = customerName.value;
+      const phone = customerPhone.value;
+      const address = customerAddress.value;
+
+      // very simple validation: at least name and phone non-empty
+      if (!name.trim() || !phone.trim() || !address.trim()) {
+        alert('Please fill in all fields (name, phone, address)');
+        return;
+      }
+
+      const message = generateOrderMessage(name, phone, address);
+      if (!message) {
+        alert('Cart is empty. Please add items.');
+        return;
+      }
+
+      // You can replace the phone number below with the restaurant's number
+      const restaurantPhone = '96181833120';  // dummy (spain). change to real one
+      const url = `https://api.whatsapp.com/send?phone=${restaurantPhone}&text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+
+      // optionally clear form and close modal
+      // we don't clear by default so user can re-use if needed, but we close
+      closeModal();
+    }
+
+    // cancel modal / click outside? we add a simple cancel
+    modalCancel.addEventListener('click', closeModal);
+    modalSubmit.addEventListener('click', submitAndSendWhatsApp);
+
+    // optional: close modal if click on overlay (background)
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // override whatsapp button to show modal first
+    whatsappBtn.addEventListener('click', openDetailsModal);
+
+    // ---------- INIT ----------
+    function init() {
+      renderCategories();
+      renderMenuItems();
+      renderCart();
+    }
+
+    init();
+  })();
+</script>
+</body>
+</html>
